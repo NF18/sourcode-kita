@@ -1,0 +1,21 @@
+
+FROM dunglas/frankenphp:1-php8.4-alpine
+
+WORKDIR /app
+
+# Aktifkan ekstensi koneksi MySQL untuk PDO
+RUN install-php-extensions pdo_mysql
+
+# Gunakan konfigurasi PHP produksi
+RUN cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
+
+# Salin kode aplikasi
+COPY app ./app
+COPY config ./config
+COPY public ./public
+
+# Port server
+ENV PORT=80
+
+# Jalankan FrankenPHP
+CMD ["frankenphp", "run", "--config", "/etc/caddy/Caddyfile"]
