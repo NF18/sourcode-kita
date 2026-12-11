@@ -1,0 +1,5 @@
+<?php
+require_once __DIR__.'/../app/auth.php';require_once __DIR__.'/../app/layout.php';
+if($_SERVER['REQUEST_METHOD']==='POST'){verify_csrf();if(attempt_login(trim($_POST['email']??''),$_POST['password']??'')){ $role=current_user()['role']; if($role==='admin')redirect('admin/index.php');if($role==='owner')redirect('owner/index.php');redirect('account.php'); }$error='Email atau kata sandi salah, atau akun tidak aktif.';}
+header_html('Masuk'); ?>
+<form class="form-card" method="post"><?=csrf_field()?><h1>Masuk ke GadgetShop</h1><p class="muted">Masuk sesuai akun yang kamu miliki.</p><?php if(!empty($error))echo '<div class="alert">'.e($error).'</div>';?><div class="field"><label>Email</label><input type="email" name="email" required></div><div class="field"><label>Kata Sandi</label><input type="password" name="password" required></div><button class="btn" style="width:100%">Masuk</button><p class="muted">Belum punya akun? <a href="<?=url('register.php')?>">Daftar sebagai pelanggan</a></p></form><?php footer_html(); ?>

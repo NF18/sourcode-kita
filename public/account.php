@@ -1,0 +1,4 @@
+<?php
+require_once __DIR__.'/../app/helpers.php';require_login();require_once __DIR__.'/../app/layout.php';
+$s=db()->prepare('SELECT * FROM orders WHERE user_id=? ORDER BY created_at DESC');$s->execute([current_user()['id']]);$orders=$s->fetchAll();header_html('Akun Saya');?>
+<div class="page-head"><div><h1>Akun Saya</h1><p>Halo, <?=e(current_user()['name'])?>. Berikut riwayat pesananmu.</p></div></div><div class="panel"><h3>Riwayat Pesanan</h3><div class="table-wrap"><table><tr><th>Kode</th><th>Tanggal</th><th>Total</th><th>Status</th><th>Aksi</th></tr><?php foreach($orders as $o):?><tr><td><?=e($o['order_code'])?></td><td><?=e($o['created_at'])?></td><td><?=money($o['total'])?></td><td><span class="badge"><?=e($o['status'])?></span></td><td><a href="<?=url('order.php?id='.$o['id'])?>">Detail</a></td></tr><?php endforeach;?></table><?php if(!$orders)echo '<p class="empty">Belum ada pesanan.</p>';?></div></div><?php footer_html();?>
